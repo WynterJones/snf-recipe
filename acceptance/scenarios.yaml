@@ -88,6 +88,16 @@ phases:
         - 95% of frames arrive in under 20 ms in both sizes
         - The machine's name is written beside the result
 
+    - id: AC-P1-07
+      title: Every scene change is a move
+      given: The page with the scene running, at 375x812 and 1440x900
+      when: Scrolling slowly through each scene change, then back up through it
+      then:
+        - Each change is a visible move that starts, finishes and runs backwards with the scroll
+        - No paragraph is covered or moving while it's in reading position
+        - The page never gets wider than the screen
+        - With reduced motion on, none of the moves run
+
   P2:
     - id: AC-P2-01
       title: Silent and light until asked

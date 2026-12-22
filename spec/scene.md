@@ -13,6 +13,22 @@ One world, one fixed picture behind the page, one camera position per beat. The 
 - The picture chases the scroll with a little easing. Never the other way round. Don't touch the scroll position.
 - Phones get their own shots where the desktop one crops badly. Expect that to be most of them.
 
+### Every scene change is a move
+
+A gentle fade between two scenes reads as nothing happening. Give each change its own move, and make it mean something in your world. On the reference site you fall off the rented tower and land at a house somebody owns.
+
+- **Scroll position is the only clock.** Every move runs backwards when the reader scrolls up, and stops when they stop.
+- **Send the camera somewhere on the way.** Give a shot a point to swing through, not just a start and an end. Look up, tip over, drop, land.
+- **Blur by real speed.** Smear the last pass by how far the camera moved since the previous frame. It's sharp the moment it stops.
+- **Go in through the world.** Project the corners of a real door or window to the screen and clip the next picture to that shape, so it opens exactly where the building is. Put the person in the middle of the opening, or it opens on an empty wall.
+- **Leave through the world too.** Lights going out one by one beats a fade to black.
+- **Let headlines have weight.** They can stand up, fold away or grow past the reader. Paragraphs never move, because somebody's reading them.
+- **Words win.** No move starts while a paragraph is still on screen, and no panel or paragraph starts out faint.
+- Build things once the reader can see them. A street that fills itself in off screen is wasted.
+- Reduced motion gets none of this. Without 3D, crossfade.
+
+---
+
 ## 2. Still Picture First
 
 - Every beat has a still picture: a rendered frame of the real scene, exported by a script so you can redo them after a change.

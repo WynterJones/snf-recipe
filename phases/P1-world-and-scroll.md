@@ -27,5 +27,6 @@ If `stack.scene` is `stills`, do steps 2, 3, 4, 6 and 7 with crossfading picture
 - [ ] `AC-P1-04`: All four fallbacks show every word and every picture, with no dead controls.
 - [ ] `AC-P1-05`: Any number the scene draws matches the number on the page.
 - [ ] `AC-P1-06`: 95% of frames arrive in under 20 ms during a full scroll on an ordinary, idle laptop.
+- [ ] `AC-P1-07`: Every scene change is a visible move that follows the scroll both ways, and reduced motion turns them all off.
 
 Set `phases.P1: passed`.
