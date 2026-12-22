@@ -12,7 +12,7 @@
 4. **Hold it in your hand.** One real phone, sound on, on mobile data. An emulator won't tell you the text's too small or the audio won't start.
 5. **Hand it to a different AI model** with `VERIFY.md` and one instruction: break it. Fix what it finds.
 6. **Watch one person use it** without saying anything. Where do they stop?
-7. **Ship**, then run the short checks again on the live address: status codes, a real `404`, share picture, audio seeking, the word check against the files that are actually live.
+7. **Ship**, then run the short checks again on the live address: status codes, a real `404`, share picture, audio seeking, the word check against the files that are actually live. Run the listen tests there too, with the downloads slowed down. On the reference site, switching the sound off while it was still loading passed on a laptop and failed on the real address.
 
 ---
 
