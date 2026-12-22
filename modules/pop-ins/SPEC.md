@@ -39,6 +39,7 @@ Cutout pictures that pop in beside the words and leave again, each in its own st
 - Work the route out from the text. Run down the margin beside words, and only cross the page where there's nothing to read. Use a curve that can't swing wider than its points.
 - Draw it on a canvas that scrolls with the page. A fixed canvas lags behind the headlines on phones.
 - Keep it thin. On a phone, keep it on one side and the cutouts on the other.
+- Give it a proper ending. Leave room under the last words, bring the thread to the middle, and finish it with a picture made of the same material as the ball. A bow drawn from a few strokes looks cheap next to a real one. It should be finished by the time the reader stops scrolling.
 
 ## 6. Fallbacks
 

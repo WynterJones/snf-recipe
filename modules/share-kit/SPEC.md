@@ -13,6 +13,18 @@ If somebody wants to pass it on, make it take one press and look good when it la
 - **Pictures:** wide `1200×630`, square `1080×1080` and tall `1080×1920`, made from the real scene with the headline on them.
 - **A small press kit** as one zip: the pictures, the logo, a one-paragraph description, a short bio, and a line about what people may use it for.
 
+## One Invitation, at the End
+
+If the story leads somewhere (an account, a book, a list), ask once, when it's over.
+
+- It opens when the reader has stopped at the very end, or a moment after the voice finishes. Never on arrival, never in the first ten seconds, never while the voice is reading.
+- Closing it is final. Remember that on the device, and leave a plain link in the footer for anyone who changes their mind.
+- Carry something over from the story. On the reference site the book hangs from the same yarn that ran down the page.
+- One main button, one way to look first, and a play button for people who only read. Hide that one from anyone who's already listened.
+- Say what it costs right there: "Just your email. No password, no card."
+- Use the sign-up you already have. Send people back to the thing you promised, and pass the campaign tags along on the link.
+- The main button shows without scrolling on a 320 pixel phone.
+
 ## Rules
 
 - Plain links to the networks. No share scripts, no trackers, no counters.

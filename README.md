@@ -6,7 +6,7 @@
 
 *An [Open Recipe](https://openrecipe.wynter.ai). Not open source. Zero lines of app code. Point your AI coding agent at this repo: it interviews you about your argument, your world and your evidence, and builds your own story site from scratch.*
 
-[![Open Recipe](https://img.shields.io/badge/Open_Recipe-v1.1.0-d0184a?style=flat-square)](./SPEC_VERSION)
+[![Open Recipe](https://img.shields.io/badge/Open_Recipe-v1.2.0-d0184a?style=flat-square)](./SPEC_VERSION)
 [![App Code](https://img.shields.io/badge/App_Code-0_Lines-0c0c0f?style=flat-square)](./OPEN_RECIPE.md)
 [![Modules](https://img.shields.io/badge/Modules-Sound_%C2%B7_Cards_%C2%B7_Charts_%C2%B7_Share_%C2%B7_Keepsake-2a5fd0?style=flat-square)](#optional-modules)
 [![License: MIT](https://img.shields.io/badge/License-MIT-71717a?style=flat-square)](./LICENSE)

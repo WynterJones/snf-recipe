@@ -2,7 +2,7 @@
 # Agents: verify every phase gate against these and acceptance/fixtures/.
 # Run them on the running site with real clicks, real keys and real audio.
 
-version: "1.1.0"
+version: "1.2.0"
 
 phases:
   P0:

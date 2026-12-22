@@ -1,7 +1,7 @@
 # Conditional Interview Questions
 # Agents: detect first, skip what's answered, ask at most 7 in total.
 
-version: "1.1.0"
+version: "1.2.0"
 
 autodetect:
   - id: os
