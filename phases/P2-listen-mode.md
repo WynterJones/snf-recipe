@@ -18,6 +18,7 @@ The words are frozen and the user said so. Show the cost estimate and get a yes.
 6. **Score it** to those lengths, or lay in the track they chose.
 7. **Mix** `full` and `voice` at the same length and write `cues.json`.
 8. **The word check:** page against recording, run with the other tests and before every deploy.
+   Run the music through speech-to-text too. An instrumental should come back empty, with no stretch of dead air before the ending.
 9. **The player:** controls, lit words, following and letting go, resume, lock-screen controls, errors. Built against the real `cues.json`.
 10. **Load on intent only.**
 
@@ -32,5 +33,6 @@ The words are frozen and the user said so. Show the cost estimate and get a yes.
 - [ ] `AC-P2-05`: Switching mixes keeps the place to within a word.
 - [ ] `AC-P2-06`: The player works by keyboard alone and says what it does to a screen reader.
 - [ ] `AC-P2-07`: Reduced motion plays with jumps instead of glides, and a blocked audio file leaves the page readable.
+- [ ] `AC-P2-08`: Speech-to-text finds no words in the music on its own, and it never goes silent before the ending.
 
 Set `phases.P2: passed`, or `skipped` on profile 01.

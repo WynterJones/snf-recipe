@@ -64,6 +64,9 @@ A shape that works, and you don't have to use it:
 - 20 to 60 words a beat. 800 to 1,100 for the whole narrated part, which is about 6 to 8 minutes spoken.
 - Say it once. The scene's already repeating it for you.
 - Headlines carry the argument on their own. Someone who only reads those should still get it.
+- Put the problem on the second screen. On build.wynter.ai it took 11 screens to turn up, and moving it was the biggest single fix.
+- If you name three problems, answer each one once, in the same order.
+- Tell each fact in one place. Merging the repeats took that site from 58 screens to 34 and nothing got lost.
 - Match the order of the page to the order of the story. A screen reader, a search engine and your narrator all read the same document.
 
 ## 6. The Evidence

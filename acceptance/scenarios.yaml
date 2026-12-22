@@ -148,6 +148,14 @@ phases:
         - A blocked file shows one plain line with a retry, and the page still reads and scrolls
         - Blocked storage changes nothing except that the place isn't remembered
 
+    - id: AC-P2-08
+      title: The music is only music
+      given: The finished music on its own, without the voice
+      when: Running it through speech-to-text in short pieces, and measuring its level second by second
+      then:
+        - No sentence comes back, sung or spoken
+        - It never goes silent before the ending
+
   P4:
     - id: AC-P4-01
       title: Fast on the real address

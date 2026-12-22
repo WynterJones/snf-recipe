@@ -32,6 +32,9 @@ You need two things out of whatever you use: **the audio, and a start time for e
 
 - One instrumental piece, cut to the scenes. Work out how long each scene runs from the recorded voice, *then* ask for the music.
 - Give each scene its beat's `feel` word, plus instruments and tempo. Never name an artist.
+- Music generators treat the lyrics field as lyrics. Put a section tag there and nothing else, and put the description in the style fields. The reference site's first score sang its own stage directions over chapter one, and nobody noticed by reading waveforms.
+- An "outro" tag means *end now*. Tag a long last scene as a verse or bridge, or you get three endings and three silences.
+- Don't pay twice for one bad scene. Keep both takes and crossfade the good scenes together where the voice pauses.
 - Duck the music under the voice by looking ahead, so it's already out of the way when a word starts. About 10 dB.
 - Leave gaps with no voice. Two or three seconds of just music and the picture moving is where people get the feeling.
 - Generated, licensed, public domain or your own all work, as long as you're allowed to publish it. Or skip the music. Voice and rain is a good film.
@@ -71,7 +74,7 @@ Small, fixed to the bottom, out of the way of the words. In this order: play or 
 - A visible label or an accessible name on everything. Targets at least 44px on phones. State changes are announced, the ticking clock isn't.
 - Keys work when the player has focus: Space, left and right for 10 seconds, Esc to close. Never take Space from the rest of the page.
 - Hand the title, artist, picture and the controls to the phone's lock screen through Media Session.
-- Remember the place, speed and mix. Offer to resume, don't just do it.
+- Remember the place, speed and mix, and pick up there the next time they press play. Nothing starts by itself.
 - If the audio fails, say so in one line with a retry, and leave the page alone.
 - On the last word, let the music finish, then stop at the one thing you want them to do.
 

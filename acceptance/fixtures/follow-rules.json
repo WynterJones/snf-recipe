@@ -19,6 +19,7 @@
     { "from": "free", "event": "wait 60 seconds", "to": "free", "playing": true, "pageMoves": false },
     { "from": "free", "event": "pause, then play", "to": "following", "playing": true, "pageMoves": true },
     { "from": "following", "event": "close the player", "to": "closed", "playing": false, "pageMoves": false },
+    { "from": "any", "event": "the audio fails to load", "to": "following", "playing": false, "pageMoves": false, "then": "the button says Play again and pressing it really does ask for the file again" },
     { "from": "following", "event": "the recording ends", "to": "free", "playing": false, "pageMoves": false }
   ]
 }

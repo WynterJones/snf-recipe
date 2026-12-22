@@ -26,6 +26,8 @@ One world, one fixed picture behind the page, one camera position per beat. The 
 - Put a dark layer between the scene and the words, heaviest on the side the words are on. Start darker than you think.
 - If the background's competing, darken the background. Don't add boxes, outlines or shadows to the text.
 - Measure contrast against the brightest frame behind the words.
+- Clear the stage before the next words arrive. Tie an object's exit to the end of its own section, not to a guess at the scroll distance.
+- One big effect, right before the ask. Let people skip it, and play it once.
 - Keep the subject on the other side of the screen from the text.
 
 ## 4. Drawing Real Numbers
@@ -39,6 +41,7 @@ If the scene shows a number, it shows *that* number. 36 dark windows out of 100.
 - Cap the pixel ratio (about 1.5 on phones, 1.75 on desktop).
 - If frames come in slow, drop the resolution one step and check that it helped. If it didn't, put it back. The machine's busy and it isn't your fault.
 - Draw nothing while a full picture or a plain section is covering the canvas.
+- Skip the scroll and animation libraries. Sticky positioning and chapter lengths set in CSS do the job. Dropping them took build.wynter.ai's phone performance score from the 70s and 80s to 100.
 - Seed the randomness, so the world's the same on every visit and in every screenshot.
 
 ## 6. Without 3D
