@@ -1,0 +1,18 @@
+{
+  "$comment": "SAMPLE ONLY, on a different subject from the reference site. The evidence is made up to show the shape. Never publish it.",
+  "argument": "Fixing things is worth more than replacing them.",
+  "world": "A repair bench at the edge of a landfill, over one night.",
+  "colours": { "#ffb020": "repaired", "#5b7f95": "thrown away" },
+  "beats": [
+    { "id": "open", "change": "One bench light comes on in the dark.", "shot": "Wide and low, the pile fills the sky, one amber lamp.", "says": "You can fix more than you think.", "feel": "quiet" },
+    { "id": "pile", "change": "The pile keeps growing behind the bench.", "shot": "Pull back until the lamp is a dot.", "says": "Here's what a year of replacing looks like.", "evidence": ["sample-pile"], "feel": "heavy" },
+    { "id": "first", "change": "One thing comes off the pile and starts working.", "shot": "Close on the bench, a toaster glows.", "says": "The first fix takes an evening.", "feel": "curious" },
+    { "id": "street", "change": "More benches light up down the road.", "shot": "Along the road, a row of amber windows.", "says": "People are already doing this together.", "feel": "warm" },
+    { "id": "limits", "change": "A few things stay on the pile, and that's fine.", "shot": "The pile, smaller, still there.", "says": "Some things shouldn't be fixed at home.", "feel": "plain", "otherSide": true },
+    { "id": "next", "change": "The pile is lower than the rooftops.", "shot": "The first shot again, amber to the horizon.", "says": "My bet is this gets normal.", "evidence": [], "feel": "hopeful", "opinion": true },
+    { "id": "start", "change": "The lamp swings round to face you.", "shot": "An empty bench with one broken thing on it.", "says": "Pick one thing this week.", "feel": "steady" }
+  ],
+  "evidence": [
+    { "id": "sample-pile", "claim": "SAMPLE. Not a real statistic.", "number": "00%", "source": "Sample source", "url": "https://example.com/report", "openedOn": "2026-12-22", "caveat": "Made up to show the shape of an entry." }
+  ]
+}

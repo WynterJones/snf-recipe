@@ -1,0 +1,66 @@
+# Conditional Interview Questions
+# Agents: detect first, skip what's answered, ask at most 7 in total.
+
+version: "1.0.0"
+
+autodetect:
+  - id: os
+    cmd: "uname -sm"
+  - id: tools
+    cmd: "for b in node bun python3 ffmpeg; do command -v $b >/dev/null && echo $b; done"
+  - id: workspace_roots
+    cmd: "for d in ~/Work ~/Projects ~/Code ~/dev; do [ -d \"$d\" ] && echo \"$d\"; done"
+
+questions:
+  - id: argument
+    ask: "What do you want someone to believe by the bottom of the page? One sentence, something a person could disagree with. And who's that person?"
+    default: null
+    required: true
+    affects: ["story.argument", "story.reader"]
+    push_back_on: ["a topic with no claim", "an ad", "two arguments joined by 'and'", "an audience of 'everyone'"]
+
+  - id: world
+    ask: "Where could they watch that happen? One place, with a first frame, a last frame and one thing that grows or shrinks in between."
+    default: "Offer three ideas based on their argument, never the reference site's tower and houses"
+    affects: ["story.world", "story.firstFrame", "story.lastFrame"]
+
+  - id: colour_rule
+    ask: "Two colours, two meanings. Finish this: '____ is ____, ____ is ____.'"
+    default: "Two colours that suit the world and stay apart for colour-blind readers"
+    affects: ["story.colours"]
+    note: "The reference site's rule is 'blue is rented, red is owned'. Pick your own pair."
+
+  - id: evidence
+    ask: "What can you prove? Send links, reports or your own numbers. What would someone say to argue back?"
+    default: "Find 3 to 6 sourced numbers together. Anything without a source is an opinion or gets cut"
+    affects: ["story.evidence", "story.otherSide"]
+
+  - id: profile
+    ask: "How far do you want to take it?"
+    default: "02-read-and-listen"
+    options:
+      - value: "01-read-only"
+        label: "Read Only: the page, the evidence and the world moving as you scroll. No audio, close to free"
+        enables: []
+      - value: "02-read-and-listen"
+        label: "Read + Listen (Recommended): everything above, plus a voice, music, lit-up words and a page that follows along"
+        enables: ["share-kit"]
+      - value: "03-full-film"
+        label: "Full Film: everything above, plus live sound effects, chapter cards, true-to-scale charts, a share kit and something for the reader to make"
+        enables: ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake"]
+
+  - id: voice
+    ask: "Whose voice reads it, and what's the most you'd spend on voice and music?"
+    skip_if: "profile == 01-read-only"
+    default: "A synthetic voice from any service that returns word timings, with a hard cap you name"
+    options:
+      - value: "synthetic"
+        label: "A synthetic voice (paid on most services). Test one paragraph before the rest"
+      - value: "own-recording"
+        label: "Your own voice (free). Word timings come from an aligner"
+    affects: ["listen.voice", "listen.provider", "listen.score", "listen.budgetCap"]
+
+  - id: project
+    ask: "What's it called, where should I put it, and where will it live?"
+    default: "~/Work/<name>, any static host, 3D scene (say 'stills' if you'd rather crossfade pictures)"
+    affects: ["project.name", "project.targetDir", "project.publicUrl", "stack.scene", "stack.host"]

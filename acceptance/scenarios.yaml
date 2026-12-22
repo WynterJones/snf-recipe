@@ -1,0 +1,233 @@
+# Black-Box Acceptance Scenarios — Story Narrative Framework Open Recipe
+# Agents: verify every phase gate against these and acceptance/fixtures/.
+# Run them on the running site with real clicks, real keys and real audio.
+
+version: "1.0.0"
+
+phases:
+  P0:
+    - id: AC-P0-01
+      title: The beat sheet holds together
+      given: The user's story/beats.json, plus acceptance/fixtures/beats-sample.json and rejected.json
+      when: Validating each one against spec/contracts/beats.schema.json
+      then:
+        - The user's file and the sample pass, and every rejected row fails
+        - Every evidence id used by a beat exists in the evidence list
+        - Each beat's change describes something a person could see
+
+    - id: AC-P0-02
+      title: Every number has its source
+      given: The finished plain page
+      when: Listing every number in the prose and opening the link beside it
+      then:
+        - Each link returns HTTP 200 and that page contains the number
+        - The caveat is on the page beside the claim, not in a footer
+        - Predictions say they're a bet and have no chart
+
+    - id: AC-P0-03
+      title: The argument lands
+      given: Somebody who hasn't seen the page
+      when: They read it once at their own pace
+      then:
+        - They can say the argument back in one sentence, close to the one in the lockfile
+        - They can say when it doesn't apply
+
+    - id: AC-P0-04
+      title: It reads as plain HTML
+      given: JavaScript switched off
+      when: Opening the page at 375x812 and 1440x900
+      then:
+        - Every beat, number and link is there in order, with no sideways scroll
+        - There's one h1, no skipped heading levels, and no control that does nothing
+
+  P1:
+    - id: AC-P1-01
+      title: Still picture first
+      given: The deployed page with an empty cache and a phone-sized screen
+      when: Loading it and touching nothing for 10 seconds, then scrolling
+      then:
+        - The opening view is an image plus text, and no 3D file is requested before the first input
+        - After the first input the scene loads and fades in over the same view with no jump
+
+    - id: AC-P1-02
+      title: The scroll belongs to the reader
+      given: The page with the scene running
+      when: Scrolling to the footer with a real wheel, then dragging the scrollbar back to the top
+      then:
+        - The page moves exactly as far as the input asks, never snaps and never stops at a section
+        - Every beat shows its own shot, held still while its words are in reading position
+        - The console stays clean
+
+    - id: AC-P1-03
+      title: Words beat pictures
+      given: Screenshots of every beat at 375x812 and 1440x900
+      when: Measuring the text colour against the brightest pixels behind each line
+      then:
+        - Body text is at least 4.5:1 and large headlines at least 3:1
+
+    - id: AC-P1-04
+      title: Four ways to have no scene
+      given: No JavaScript, no WebGL, a graphics context lost halfway down, and reduced motion switched on halfway down
+      when: Reading the page in each one
+      then:
+        - All the words and a still for every beat are there
+        - Nothing's blank, nothing moves by itself under reduced motion, and no error shows
+
+    - id: AC-P1-05
+      title: The scene tells the truth
+      given: Every beat whose scene shows a number
+      when: Counting or measuring what's drawn
+      then:
+        - The count or proportion matches the number printed on the page
+
+    - id: AC-P1-06
+      title: It keeps up
+      given: An ordinary laptop with nothing else running, and a phone-sized window
+      when: Scrolling the whole page at a steady pace and recording frame times
+      then:
+        - 95% of frames arrive in under 20 ms in both sizes
+        - The machine's name is written beside the result
+
+  P2:
+    - id: AC-P2-01
+      title: Silent and light until asked
+      given: A fresh visit with an empty cache
+      when: Reading to the footer without touching Listen, then opening the page again at #listen
+      then:
+        - No audio, cue or player file is requested during the read
+        - "#listen opens the player and makes no sound until play is pressed"
+
+    - id: AC-P2-02
+      title: The recording matches the page
+      given: The page, cues.json, the raw takes, and acceptance/fixtures/words.json
+      when: Running the word check, then changing one narrated word and running it again
+      then:
+        - Every words.json row gives the same list in the recorder and in the browser
+        - The first run passes with one start time per printed word, and the second run fails and names the block
+        - cues.json passes its schema, and the rejected cue rows fail
+
+    - id: AC-P2-03
+      title: The lit word is the spoken word
+      given: The player at 1x and then 1.5x
+      when: Pausing at 5 random points in each
+      then:
+        - The lit word is the one just heard, every time
+        - Lighting a word never moves the line it's on
+
+    - id: AC-P2-04
+      title: The page lets go
+      given: The player running and acceptance/fixtures/follow-rules.json
+      when: Performing every row with real input
+      then:
+        - Each row ends in the listed state, and the page moves by itself only where pageMoves is true
+        - After a hand scroll the voice keeps going and one Back to the voice button shows
+
+    - id: AC-P2-05
+      title: Same place in both mixes
+      given: The full mix playing in the middle of a sentence
+      when: Switching to voice only and back
+      then:
+        - It carries on within a word of where it was
+        - Speed and place are remembered after a reload, and nothing plays until pressed
+
+    - id: AC-P2-06
+      title: Works without a mouse
+      given: Keyboard only, then a screen reader
+      when: Opening the player, playing, seeking, changing speed, switching the mix and closing it
+      then:
+        - Every control is reachable, named, and has a visible focus ring
+        - Space doesn't play or pause unless the player has focus
+        - Closing it puts focus back on the button that opened it
+
+    - id: AC-P2-07
+      title: When things go wrong
+      given: Reduced motion on, then the audio file blocked, then local storage blocked
+      when: Pressing play in each
+      then:
+        - Reduced motion jumps from block to block with no glide and words still light up
+        - A blocked file shows one plain line with a retry, and the page still reads and scrolls
+        - Blocked storage changes nothing except that the place isn't remembered
+
+  P4:
+    - id: AC-P4-01
+      title: Fast on the real address
+      given: The deployed page with its real headers
+      when: Running Lighthouse with phone and desktop settings on an idle machine
+      then:
+        - Performance is 95 or better on both, and accessibility is 100
+
+    - id: AC-P4-02
+      title: The live files agree with each other
+      given: The live page, cues.json and audio
+      when: Running the word check against the downloaded live files and seeking to the middle in Safari and Chrome
+      then:
+        - The check passes on the live copies
+        - The audio host answers a Range request with HTTP 206, and seeking lands on the right word in both browsers
+
+    - id: AC-P4-03
+      title: Honest checklist
+      given: The user's VERIFY.md
+      when: Reading it before launch
+      then:
+        - Every ticked box has proof with a date, and every open box says why
+
+    - id: AC-P4-04
+      title: Somebody else tried to break it
+      given: A different AI model from the one that built it, with VERIFY.md and the live address
+      when: It runs the laws and goes looking for failures
+      then:
+        - Each finding is fixed or written in .recipe/decisions.md with a reason
+
+modules:
+  true-to-scale-charts:
+    - id: AC-MOD-CHART-01
+      title: Drawn to scale
+      given: Every chart on the page
+      when: Counting its objects or measuring its bars, then switching off WebGL and JavaScript
+      then:
+        - Counts and proportions match the printed numbers within 3%
+        - The numbers and their source are still there as text with no chart drawn
+        - A calculator shows the result that goes against the argument when the numbers say so
+
+  live-sound:
+    - id: AC-MOD-SOUND-01
+      title: The world makes the noise
+      given: A reader who switches sound on and never presses Listen
+      when: Scrolling slowly down, then flicking up and down across one beat, then hiding the tab
+      then:
+        - Loops rise and fall with the scene and never click at the join
+        - Flicking doesn't stack the same hit on top of itself
+        - It goes quiet when the tab's hidden
+        - The sounds file passes its schema, and the page credits every recording with a working link
+
+  chapter-cards:
+    - id: AC-MOD-CARD-01
+      title: A breath, not a wall
+      given: Listen mode at the start of a chapter
+      when: Letting a card play out, then skipping the next one, then scrolling during the one after
+      then:
+        - The words on the card are the words spoken, and it clears on its own in 7 seconds or less
+        - Skip, Esc and a scroll each clear it at once while the voice carries on
+        - The next beat is already in place behind it
+        - Someone reading without listening never sees one
+
+  share-kit:
+    - id: AC-MOD-SHARE-01
+      title: Looks good when it lands
+      given: The live page
+      when: Copying the link, copying a written post, sharing from a phone, and downloading the kit
+      then:
+        - Copy says it worked, and the clipboard has exactly that text
+        - The wide picture shows in a link preview and reads clearly at 300 pixels wide
+        - The zip opens with 3 pictures, a logo, a description and a bio
+        - No request goes to a social network until its link is pressed
+
+  reader-keepsake:
+    - id: AC-MOD-KEEP-01
+      title: Made here, stays here
+      given: The keepsake block with an empty box, a very long word, an accent, and "<img src=x onerror=alert(1)>"
+      when: Making and downloading each one, with the network panel open
+      then:
+        - Long and accented text fits or shrinks, the empty box is handled, and the markup shows as plain characters
+        - Nothing is sent anywhere, and the address never carries their words
+        - The download is a picture with the site's address in the corner

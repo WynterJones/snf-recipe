@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WynterJones/snf-recipe/spec/contracts/beats.schema.json",
+  "title": "Beat Sheet",
+  "description": "story/beats.json. The plan the page, the scene and the voice are all built from.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["argument", "world", "colours", "beats", "evidence"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "argument": { "type": "string", "minLength": 12, "maxLength": 160 },
+    "world": { "type": "string", "minLength": 8 },
+    "colours": {
+      "type": "object",
+      "minProperties": 2,
+      "maxProperties": 3,
+      "description": "Hex colour to what it means.",
+      "propertyNames": { "pattern": "^#[0-9a-fA-F]{6}$" },
+      "additionalProperties": { "type": "string", "minLength": 2 }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "change", "shot", "says", "feel"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "change": { "type": "string", "minLength": 8, "description": "What's different in the world after this beat." },
+          "shot": { "type": "string", "minLength": 8, "description": "What the reader sees." },
+          "says": { "type": "string", "minLength": 8, "description": "The point. Not the finished copy." },
+          "evidence": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+          "feel": { "type": "string", "minLength": 3 },
+          "opinion": { "type": "boolean", "default": false, "description": "True when this beat is a bet. It gets no chart and the page says it's a bet." },
+          "otherSide": { "type": "boolean", "default": false, "description": "True on the beat that says when the argument doesn't apply." }
+        },
+        "if": { "required": ["opinion"], "properties": { "opinion": { "const": true } } },
+        "then": { "properties": { "evidence": { "maxItems": 0 } } }
+      },
+      "contains": { "required": ["otherSide"], "properties": { "otherSide": { "const": true } } }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "claim", "number", "source", "url", "openedOn", "caveat"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "claim": { "type": "string", "minLength": 8 },
+          "number": { "type": "string", "minLength": 1, "description": "Exactly as it's printed on the page." },
+          "source": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "openedOn": { "type": "string", "format": "date" },
+          "caveat": { "type": "string", "minLength": 8, "description": "Who paid, how many they asked, what it doesn't prove." }
+        }
+      }
+    }
+  }
+}

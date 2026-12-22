@@ -1,0 +1,14 @@
+{
+  "$comment": "One rule, three places: the recorder, the word check and the highlighter all turn an element into this exact list. A word is a run of characters between whitespace, and a line break or a nested block counts as whitespace.",
+  "rows": [
+    { "html": "<h2 data-say=\"a\">Own it. Don’t rent it.</h2>", "words": ["Own", "it.", "Don’t", "rent", "it."] },
+    { "html": "<p data-say=\"b\">See <a href=\"/x\">the report</a>.</p>", "words": ["See", "the", "report."] },
+    { "html": "<p data-say=\"c\"><b>un</b>likely</p>", "words": ["unlikely"] },
+    { "html": "<h2 data-say=\"d\">Fix it.<br>Keep it.</h2>", "words": ["Fix", "it.", "Keep", "it."] },
+    { "html": "<h2 data-say=\"e\">went&nbsp;first</h2>", "words": ["went", "first"] },
+    { "html": "<p data-say=\"f\">  Two\n   lines  </p>", "words": ["Two", "lines"] },
+    { "html": "<div data-say=\"g\"><p>One</p><p>two</p></div>", "words": ["One", "two"] },
+    { "html": "<p data-say=\"h\">In 2027+ it’s 78.5%.</p>", "words": ["In", "2027+", "it’s", "78.5%."] },
+    { "html": "<p data-say=\"i\">Rent &amp; own</p>", "words": ["Rent", "&", "own"] }
+  ]
+}

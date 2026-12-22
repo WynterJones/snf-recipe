@@ -1,0 +1,16 @@
+{
+  "title": "Fixing beats replacing",
+  "seconds": 16.4,
+  "audio": { "full": "full-0a1b2c3d4e.mp3", "voice": "voice-5f6a7b8c9d.mp3" },
+  "scenes": [
+    { "id": "open", "title": "The bench.", "line": "One light on.", "from": 0, "to": 5.1, "at": [3000, 3140, 3780, 3960, 4210], "end": 9.2 },
+    { "id": "pile", "from": 9.2, "to": 9.2, "end": 12.4 }
+  ],
+  "blocks": [
+    { "id": "h-open", "at": [5160, 5340, 5600, 6010, 6280, 6490, 6700], "end": 7080 },
+    { "id": "h-pile", "at": [9200, 9480, 9700, 9820, 10010, 10260, 10620, 11240], "end": 11800 }
+  ],
+  "cues": [{ "t": 0.4, "do": "lamp" }, { "t": 9.6, "do": "rumble" }],
+  "hits": { "lamp": [0, 0.42], "rumble": [0.57, 2.8] },
+  "loops": { "wind": { "from": 0.5, "to": 24.5 } }
+}

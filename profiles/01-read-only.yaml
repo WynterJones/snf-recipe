@@ -1,0 +1,33 @@
+id: 01-read-only
+name: Read Only
+maturity: lean
+summary: >
+  One page, one argument, one world that changes as you scroll. Real text,
+  sourced numbers, still pictures behind everything. No audio. This is the whole
+  idea already, and it's close to free to make.
+
+defaults:
+  scene: three-js          # or stills, if you'd rather crossfade pictures
+  listen: false
+
+required_phases:
+  - P0-words-and-evidence
+  - P1-world-and-scroll
+  - P4-proof-and-ship
+
+skipped_phases:
+  - P2-listen-mode
+
+default_modules: []
+
+optional_upgrades:
+  - true-to-scale-charts
+  - share-kit
+  - live-sound             # works for readers too, with a sound switch
+  - reader-keepsake
+
+paid_services: none
+
+first_milestone: >
+  A plain page with your headline, your beats and your sources that makes a
+  friend say "huh, I hadn't thought of it like that" before anything moves.

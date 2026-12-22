@@ -1,0 +1,38 @@
+id: 02-read-and-listen
+name: Read + Listen
+maturity: recommended
+summary: >
+  Everything in Read Only, plus a Listen button. A voice reads the exact words on
+  the page over a score cut to the scenes, each word lights up as it's said, and
+  the page scrolls itself until the reader takes over.
+
+defaults:
+  scene: three-js
+  listen: true
+  voice: synthetic         # own-recording is free and often better
+  wordTimings: from-provider
+  score: generated         # public-domain, licensed, own or none all work
+
+required_phases:
+  - P0-words-and-evidence
+  - P1-world-and-scroll
+  - P2-listen-mode
+  - P3-optional-modules
+  - P4-proof-and-ship
+
+default_modules:
+  - share-kit
+
+optional_upgrades:
+  - live-sound
+  - chapter-cards
+  - true-to-scale-charts
+  - reader-keepsake
+
+paid_services:
+  - speech, unless you record it yourself
+  - music, unless you use public-domain music or none
+
+first_milestone: >
+  Press Listen on one finished beat. The right word lights up, the page moves
+  with it, and a flick of the wheel gives the page straight back to you.

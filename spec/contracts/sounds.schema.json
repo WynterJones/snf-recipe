@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WynterJones/snf-recipe/spec/contracts/sounds.schema.json",
+  "title": "Sound Credits",
+  "description": "Every recording the site plays, and where it came from. The credits on the page are printed from this.",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["title", "by", "license", "page", "use"],
+    "properties": {
+      "title": { "type": "string", "minLength": 1 },
+      "by": { "type": "string", "minLength": 1 },
+      "license": { "enum": ["cc0", "pdm", "own"], "description": "CC0, public domain mark, or you made it." },
+      "page": { "type": "string", "pattern": "^https://", "description": "The recording's own page, not a search result." },
+      "use": { "enum": ["loop", "hit"] }
+    },
+    "if": { "properties": { "license": { "const": "own" } } },
+    "then": { "properties": { "page": { "description": "Your own site is fine." } } }
+  }
+}

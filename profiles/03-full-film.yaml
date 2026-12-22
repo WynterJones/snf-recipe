@@ -1,0 +1,39 @@
+id: 03-full-film
+name: Full Film
+maturity: ambitious
+summary: >
+  Everything in Read + Listen, plus sound effects that fire from the scene, title
+  cards between chapters, charts drawn to scale, a share kit, and something small
+  the reader can make and take away. Add them one at a time.
+
+defaults:
+  scene: three-js
+  listen: true
+  voice: synthetic
+  wordTimings: from-provider
+  score: generated
+
+required_phases:
+  - P0-words-and-evidence
+  - P1-world-and-scroll
+  - P2-listen-mode
+  - P3-optional-modules
+  - P4-proof-and-ship
+
+default_modules:
+  - live-sound
+  - chapter-cards
+  - true-to-scale-charts
+  - share-kit
+  - reader-keepsake
+
+optional_upgrades: []
+
+paid_services:
+  - speech, unless you record it yourself
+  - music, unless you use public-domain music or none
+  - illustrations, unless you render your own scene
+
+first_milestone: >
+  One chapter, finished to the last detail: card, voice, music, scene, effects
+  and chart. Then do the other chapters the same way.

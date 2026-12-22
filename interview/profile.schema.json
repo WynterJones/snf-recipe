@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WynterJones/snf-recipe/interview/profile.schema.json",
+  "title": "Open Recipe Story Narrative Framework Lockfile",
+  "description": "Validated answers written to .recipe/lock.yaml inside the user's own story site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recipe", "specVersion", "createdAt", "project", "profile", "environment", "story", "stack", "listen", "modules", "phases"],
+  "properties": {
+    "recipe": { "const": "snf-recipe" },
+    "specVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "targetDir"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "targetDir": { "type": "string", "minLength": 1 },
+        "publicUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "profile": { "enum": ["01-read-only", "02-read-and-listen", "03-full-film"] },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os", "arch"],
+      "properties": {
+        "os": { "enum": ["macos", "linux", "windows"] },
+        "arch": { "type": "string" }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argument", "reader", "world", "firstFrame", "lastFrame", "colours", "otherSide"],
+      "properties": {
+        "argument": { "type": "string", "minLength": 12, "maxLength": 160, "description": "One sentence somebody could disagree with." },
+        "reader": { "type": "string", "minLength": 8, "description": "Who it's for, and what they believe before they arrive." },
+        "world": { "type": "string", "minLength": 8 },
+        "firstFrame": { "type": "string", "minLength": 8 },
+        "lastFrame": { "type": "string", "minLength": 8 },
+        "colours": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["hex", "means"],
+            "properties": {
+              "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "means": { "type": "string", "minLength": 2 }
+            }
+          }
+        },
+        "otherSide": { "type": "string", "minLength": 8, "description": "When the argument doesn't apply. It gets its own section." }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene", "host"],
+      "properties": {
+        "scene": { "enum": ["three-js", "stills", "custom"], "default": "three-js" },
+        "host": { "type": "string", "minLength": 1 },
+        "audioHost": { "type": "string", "description": "Only if the audio lives somewhere other than the page." }
+      }
+    },
+    "listen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "voice": { "enum": ["synthetic", "own-recording"] },
+        "provider": { "type": "string" },
+        "wordTimings": { "enum": ["from-provider", "forced-aligner"] },
+        "score": { "enum": ["generated", "licensed", "public-domain", "own", "none"] },
+        "budgetCap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "unit"],
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "unit": { "type": "string", "examples": ["USD", "credits", "characters"] }
+          }
+        }
+      },
+      "if": { "properties": { "enabled": { "const": true } } },
+      "then": { "required": ["voice", "wordTimings", "score", "budgetCap"] }
+    },
+    "modules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake"] }
+    },
+    "deviations": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P0", "P1", "P2", "P3", "P4"],
+      "properties": {
+        "P0": { "$ref": "#/$defs/phase" },
+        "P1": { "$ref": "#/$defs/phase" },
+        "P2": { "$ref": "#/$defs/skippable" },
+        "P3": { "$ref": "#/$defs/skippable" },
+        "P4": { "$ref": "#/$defs/phase" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "profile": { "const": "01-read-only" } } },
+      "then": {
+        "properties": {
+          "listen": { "properties": { "enabled": { "const": false } } },
+          "modules": { "not": { "contains": { "const": "chapter-cards" } } }
+        }
+      },
+      "else": { "properties": { "listen": { "properties": { "enabled": { "const": true } } } } }
+    }
+  ],
+  "$defs": {
+    "phase": { "enum": ["pending", "in_progress", "passed"] },
+    "skippable": { "enum": ["pending", "in_progress", "passed", "skipped"] }
+  }
+}

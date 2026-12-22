@@ -1,0 +1,24 @@
+{
+  "$comment": "Who's holding the page while the player is open. 'following' means the voice moves the page. 'free' means the reader does. pageMoves says whether the page may scroll itself right after the event.",
+  "rows": [
+    { "from": "closed", "event": "open the player from a button or #listen", "to": "free", "playing": false, "pageMoves": false },
+    { "from": "free", "event": "press play for the first time", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "following", "event": "wheel", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "touch drag", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "scroll key (arrows, Page Up, Page Down, Home, End, Space outside the player)", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "scrollbar drag", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "click a link to another section", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "Tab moves focus to something off-screen", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "following", "event": "the page's own scroll event", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "following", "event": "a tap or click that doesn't move the page", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "following", "event": "resize or rotate", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "following", "event": "pause", "to": "following", "playing": false, "pageMoves": false },
+    { "from": "following", "event": "wheel while paused", "to": "free", "playing": false, "pageMoves": false },
+    { "from": "free", "event": "press Back to the voice", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "free", "event": "seek, or jump 10 seconds", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "free", "event": "wait 60 seconds", "to": "free", "playing": true, "pageMoves": false },
+    { "from": "free", "event": "pause, then play", "to": "following", "playing": true, "pageMoves": true },
+    { "from": "following", "event": "close the player", "to": "closed", "playing": false, "pageMoves": false },
+    { "from": "following", "event": "the recording ends", "to": "free", "playing": false, "pageMoves": false }
+  ]
+}

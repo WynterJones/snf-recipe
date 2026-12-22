@@ -1,0 +1,17 @@
+{
+  "$comment": "Every row must fail its schema. If your check passes one of these, your check is broken.",
+  "beats": [
+    { "why": "no beat says when the argument doesn't apply", "remove_from_every_beat": "otherSide" },
+    { "why": "a bet that cites evidence like it's a fact", "set": { "beats.5.evidence": ["sample-pile"] } },
+    { "why": "a claim with no caveat", "delete": "evidence.0.caveat" },
+    { "why": "one colour can't be a rule", "delete": "colours.#5b7f95" }
+  ],
+  "cues": [
+    { "why": "an audio file with no content hash would be cached forever after a retake", "set": { "audio.full": "full.mp3" } },
+    { "why": "a block with no words", "set": { "blocks.0.at": [] } }
+  ],
+  "sounds": [
+    { "why": "not public domain", "entry": { "rain": { "title": "Rain", "by": "Someone", "license": "by-nc", "page": "https://example.com/rain", "use": "loop" } } },
+    { "why": "no page to credit", "entry": { "rain": { "title": "Rain", "by": "Someone", "license": "cc0", "use": "loop" } } }
+  ]
+}
