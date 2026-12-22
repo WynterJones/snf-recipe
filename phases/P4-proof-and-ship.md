@@ -13,6 +13,7 @@
 5. **Hand it to a different AI model** with `VERIFY.md` and one instruction: break it. Fix what it finds.
 6. **Watch one person use it** without saying anything. Where do they stop?
 7. **Ship**, then run the short checks again on the live address: status codes, a real `404`, share picture, audio seeking, the word check against the files that are actually live. Run the listen tests there too, with the downloads slowed down. On the reference site, switching the sound off while it was still loading passed on a laptop and failed on the real address.
+8. **Come back as a returning visitor.** Styles and scripts need a new filename every time they change, or somebody who came yesterday gets today's page with yesterday's script and a play button that does nothing. Automated tests start with an empty cache, so they won't tell you.
 
 ---
 
