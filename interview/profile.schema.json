@@ -93,7 +93,7 @@
     "modules": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "enum": ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake"] }
+      "items": { "enum": ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake", "pop-ins"] }
     },
     "deviations": { "type": "array", "items": { "type": "string" }, "default": [] },
     "phases": {

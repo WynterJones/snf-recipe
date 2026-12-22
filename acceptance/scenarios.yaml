@@ -2,7 +2,7 @@
 # Agents: verify every phase gate against these and acceptance/fixtures/.
 # Run them on the running site with real clicks, real keys and real audio.
 
-version: "1.0.0"
+version: "1.1.0"
 
 phases:
   P0:
@@ -249,3 +249,14 @@ modules:
         - Long and accented text fits or shrinks, the empty box is handled, and the markup shows as plain characters
         - Nothing is sent anywhere, and the address never carries their words
         - The download is a picture with the site's address in the corner
+
+  pop-ins:
+    - id: AC-MOD-POP-01
+      title: Busy, and never in the way
+      given: The finished page at 1440, 390 and 320 pixels wide
+      when: Scrolling the whole page in small steps, then listening through every cue
+      then:
+        - Every cutout gets its turn at 1440 and 390, by scroll and by voice, and arrives within 2 seconds of its word
+        - No cutout and no part of the thread overlaps a word, a chart or a button at any step
+        - Every headline has a pin, and the page is no wider than the screen
+        - Frame times still pass AC-P1-06, and reduced motion shows none of it

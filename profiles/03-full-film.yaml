@@ -26,6 +26,7 @@ default_modules:
   - true-to-scale-charts
   - share-kit
   - reader-keepsake
+  - pop-ins
 
 optional_upgrades: []
 

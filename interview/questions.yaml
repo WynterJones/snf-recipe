@@ -1,7 +1,7 @@
 # Conditional Interview Questions
 # Agents: detect first, skip what's answered, ask at most 7 in total.
 
-version: "1.0.0"
+version: "1.1.0"
 
 autodetect:
   - id: os
@@ -46,8 +46,8 @@ questions:
         label: "Read + Listen (Recommended): everything above, plus a voice, music, lit-up words and a page that follows along"
         enables: ["share-kit"]
       - value: "03-full-film"
-        label: "Full Film: everything above, plus live sound effects, chapter cards, true-to-scale charts, a share kit and something for the reader to make"
-        enables: ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake"]
+        label: "Full Film: everything above, plus live sound effects, chapter cards, true-to-scale charts, a share kit, something for the reader to make, and cutouts that pop in on their words"
+        enables: ["live-sound", "chapter-cards", "true-to-scale-charts", "share-kit", "reader-keepsake", "pop-ins"]
 
   - id: voice
     ask: "Whose voice reads it, and what's the most you'd spend on voice and music?"

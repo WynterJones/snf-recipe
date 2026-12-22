@@ -28,6 +28,7 @@ optional_upgrades:
   - chapter-cards
   - true-to-scale-charts
   - reader-keepsake
+  - pop-ins
 
 paid_services:
   - speech, unless you record it yourself

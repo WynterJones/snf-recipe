@@ -25,6 +25,7 @@ optional_upgrades:
   - share-kit
   - live-sound             # works for readers too, with a sound switch
   - reader-keepsake
+  - pop-ins
 
 paid_services: none
 
