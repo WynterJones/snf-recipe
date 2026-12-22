@@ -22,7 +22,10 @@ You need two things out of whatever you use: **the audio, and a start time for e
 | A speech service without timings | Same | Run a forced aligner over the audio |
 | Your own voice and a decent microphone | Free, plus your patience | Run a forced aligner over the audio |
 
-- Record a whole scene in one take, so the tone carries from paragraph to paragraph. Cut it at the quietest point between them and set your own pauses.
+- Record a whole scene in one take, so the tone carries from paragraph to paragraph. Cut it in the middle of the real silence between them and set your own pauses.
+- **Don't cut on the timestamps.** They can be a third of a second late for the first word of a paragraph. On the reference site that turned "Steal this site" into "Deal this site", and every timing check still passed. Transcribe the first few words of every paragraph from the finished file and compare them with the page.
+- Spell things the way they're said. Send "A.I." to the voice and keep printing "AI" on the page.
+- Pin each scene's length once the music exists, so a retake doesn't force a new score.
 - Test one short paragraph in 2 or 3 voices and **listen to it** before recording the rest.
 - About 1,000 words is roughly 6,000 characters. The first full pass is cheap. The retakes are what add up, so finish the words first.
 - Save every raw take under a name made from its exact text and settings. Same words, no second bill.
