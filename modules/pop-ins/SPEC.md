@@ -1,6 +1,6 @@
 # Module: `pop-ins`
 
-*Requires: `P1`. Works with or without listen mode, and it's at its best with it.*
+*Requires: `P1` and listen mode. Pop-in cutouts only appear while listen mode is actively playing and following narration — never during normal manual scrolling.*
 
 Cutout pictures that pop in beside the words and leave again, each in its own style. Plus a thread that runs down the page and gets pinned to every headline. It fixes the most common problem with a narrated page: not enough happens while the voice is talking.
 
@@ -16,7 +16,7 @@ Cutout pictures that pop in beside the words and leave again, each in its own st
 ## 2. Cued by a Word
 
 - Tie each cutout to a word: beat, then word. Fail loudly at start-up if that word isn't on the page, or a copy edit will quietly break the timing.
-- The voice brings it in on that word. Without the voice, the reader's place on the page does.
+- The voice brings it in on that word while listen mode is actively playing and following. When the reader is scrolling normally without the audio player playing (or pauses / takes over scrolling), keep `#cutouts` hidden and fetch zero cutout images so nothing looks glitchy on manual scroll.
 - Two at a time on wide screens, one on a phone. Each stays until the next ones arrive or the beat ends.
 
 ## 3. Words Win
